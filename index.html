@@ -135,6 +135,39 @@
   .words details[open] .more{animation:show var(--move)}
   @keyframes show{from{opacity:0;transform:translateY(-6px)}}
 
+  /* 업무 흐름도 */
+  .map,.track ol{display:grid;grid-template-columns:repeat(6,1fr);position:relative}
+  .map{padding:20px 12px 12px}
+  .map li{position:relative}
+  .map li+li::before{content:"";position:absolute;top:27px;right:50%;width:100%;height:2px;background:#bdbdbd}
+  .map button{position:relative;z-index:1;display:grid;justify-items:center;width:100%;border:0;background:none;padding:0 0 6px;border-radius:var(--r);cursor:pointer}
+  .map span{display:grid;place-items:center;width:56px;height:56px;border:2px solid #8a8a8a;border-radius:50%;background:#fff;transition:border-color var(--move),box-shadow var(--move)}
+  .map b{margin-top:6px;font-size:17px;line-height:1.4}
+  .map small{font-size:15px;line-height:1.4;color:var(--sub)}
+  .map button:hover span{border-color:var(--accent)}
+  .map .now span{border-color:var(--accent);box-shadow:0 0 0 5px #ffe500}
+  .map .none span{border-style:dashed}
+  .pick{margin:26px 0 10px;font-weight:600}
+  .stage{scroll-margin-top:86px;padding-top:24px}
+  .stage h3{display:flex;align-items:center;gap:10px;font-size:22px;line-height:1.4;margin-bottom:10px;outline:0}
+  .stage h3 i,.track i{display:grid;place-items:center;border-radius:50%;font-style:normal;font-weight:700}
+  .stage h3 i{width:32px;height:32px;background:var(--accent);color:#fff;font-size:17px}
+  .basis{margin:28px 0 0;font-size:15px}
+  .track{border-top:1px solid var(--line);padding:14px 0 16px}
+  .track p b,.words .track b{display:inline;font-size:16px}
+  .track p span{display:block;font-size:15px;color:var(--sub)}
+  .track ol{margin-top:14px;font-size:15px;text-align:center;color:var(--sub)}
+  .track ol::before,.track ol::after{content:"";position:absolute;top:14px;left:8.333%;width:83.333%;height:3px;background:#d4d4d4}
+  .track ol::after{background:var(--accent);transform:scaleX(var(--at));transform-origin:left}
+  .words details[open] .track ol::after{animation:fill var(--move)}
+  @keyframes fill{from{transform:scaleX(0)}}
+  .more .track li{position:static;padding:0;margin:0}
+  .more .track li::before{content:none}
+  .track i{position:relative;z-index:1;width:31px;height:31px;margin:0 auto 4px;border:2px solid #9a9a9a;background:#fff;font-size:15px}
+  .track .past i{background:var(--accent);border-color:var(--accent);color:#fff}
+  .track .now{color:var(--text);font-weight:700}
+  .track .now i{background:#ffe500;border-color:var(--accent);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--accent)}
+
   /* 도입 순서 */
   .steps{padding:8px 26px}
   .steps li{display:grid;grid-template-columns:32px 258px 1fr auto;gap:4px 16px;align-items:center;padding:18px 0}
@@ -206,6 +239,7 @@
     header .wrap{flex-wrap:wrap;gap:0 12px;padding-top:8px}
     .menu{order:1;width:100%;justify-content:space-between;gap:8px;margin:0}
     .menu a{min-height:48px;font-size:16px}
+    .stage{scroll-margin-top:116px}
   }
   @media (max-width:860px){
     .top{grid-template-columns:minmax(0,1fr);padding-top:28px;gap:16px}
@@ -220,6 +254,10 @@
   @media (max-width:560px){
     .wrap{padding:0 16px}
     .tiles{grid-template-columns:1fr 1fr}
+    .map{padding:16px 4px 8px}
+    .map span{width:44px;height:44px}.map li+li::before{top:21px}
+    .map .ico{width:24px;height:24px}
+    .map b{font-size:16px}
     .first{padding:22px 18px 10px}
     .first li{grid-template-columns:24px 1fr}
     .first .ico{width:26px;height:26px;margin-left:6px}
@@ -292,7 +330,7 @@
       </form>
       <div class="results card" id="results" hidden><p id="found" role="status"></p><ul id="hits"></ul></div>
       <nav class="tiles" aria-label="바로가기">
-        <a class="card" href="#words"><svg class="ico" aria-hidden="true"><use href="#i-word"/></svg><span>키워드<small>상황별로 골라 보기</small></span> <svg class="arrow" aria-hidden="true"><use href="#go"/></svg></a>
+        <a class="card" href="#words"><svg class="ico" aria-hidden="true"><use href="#i-word"/></svg><span>키워드<small>업무 순서대로 보기</small></span> <svg class="arrow" aria-hidden="true"><use href="#go"/></svg></a>
         <a class="card" href="#steps"><svg class="ico" aria-hidden="true"><use href="#i-stairs"/></svg><span>도입 순서<small>네 단계로 보기</small></span> <svg class="arrow" aria-hidden="true"><use href="#go"/></svg></a>
         <a class="card" href="#level"><svg class="ico" aria-hidden="true"><use href="#i-school"/></svg><span>학교급<small>초·중·고 비교하기</small></span> <svg class="arrow" aria-hidden="true"><use href="#go"/></svg></a>
         <a class="card" href="#check"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>점검표<small>수업 전후로 확인하기</small></span> <svg class="arrow" aria-hidden="true"><use href="#go"/></svg></a>
@@ -309,11 +347,14 @@
   </div>
 
   <section id="words">
-    <h2>지금 어떤 일을 하고 계세요?</h2>
-    <p class="note">상황을 고르면 관련 키워드만 남습니다.</p>
+    <h2>업무 순서대로 보는 키워드</h2>
+    <p class="note">키워드를 누르면 전체 업무에서 어느 단계인지 흐름도로 보여 드립니다. 아래 단계를 누르면 그 단계 키워드로 이동합니다.</p>
+    <ol class="map card" id="map" aria-label="업무 여섯 단계"></ol>
+    <p class="pick">지금 하는 일에 맞는 키워드만 볼 수도 있습니다.</p>
     <fieldset><legend class="sr">상황 선택</legend><div class="choices" id="filters"></div></fieldset>
     <div class="count"><span id="count" role="status"></span><button class="link" id="all" type="button" hidden>전체 키워드 보기</button></div>
-    <div class="words" id="list"></div>
+    <div id="list"></div>
+    <p class="note basis">여섯 단계는 원문의 도입 절차(26~29쪽)와 활용 전·중·후(49~50쪽)를 이어 만들었습니다. 키워드별 단계는 이해를 돕기 위해 이 사이트에서 나눈 것입니다.</p>
     <noscript><p>키워드 목록을 보려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
   </section>
 
@@ -413,29 +454,32 @@
 (function(){
   var PDF = encodeURI('AI·에듀테크_가이드라인.pdf');
   var SITUATIONS = [['all','전체'],['tool','도구 고르기'],['class','수업'],['grade','과제와 평가'],['work','행정 업무']];
-  // [키워드, 한 줄 설명, 자세한 내용, 쪽수, 상황, 함께 찾을 말]
+  // 업무 단계: [흐름도 이름, 전체 이름, 아이콘]. 1~3은 도입 절차, 4~6은 활용 전·중·후
+  var STAGES = [['검토','도구 검토','search'],['심의','기준 확인과 심의','table'],['동의','도입 확정과 동의','sign'],
+    ['준비','수업 준비','book'],['수업','수업 진행','slide'],['평가','평가와 기록','check']];
+  // 업무 순서대로: [키워드, 한 줄 설명, 자세한 내용, 근거, 상황, 함께 찾을 말, 단계]
   var WORDS = [
-    ['개인정보 입력 금지','학생을 알아볼 수 있는 정보는 넣지 않습니다',['이름, 학번, 성적, 행동 특성, 사진은 입력하지 않습니다','입력한 내용은 저장되거나 학습에 쓰일 수 있습니다'],'pii','class grade work','유출 보호'],
-    ['사전 동의','개인정보를 처리하는 모든 도구에 필요합니다',['실제 활용 전에 보호자 또는 학생 본인의 동의를 받습니다','심의 대상인지와 관계없이 필요합니다'],'consent','tool','가정통신문 학부모 개인정보'],
-    ['심의 대상','둘 중 하나라도 해당하면 심의를 받습니다',['학생의 개인정보를 처리하는 경우','교과 성취기준과 관련된 학습콘텐츠를 담고, 교육과정 운영 지원을 목적으로 보급된 경우'],'review','tool','학운위 학교운영위원회 학습지원 소프트웨어'],
-    ['필수 기준 5가지','개인정보 보호법에 근거한 의무 사항입니다',['최소처리원칙 준수','안전조치 의무','열람·정정·삭제·처리정지 절차','만 14세 미만 아동의 개인정보 보호','보호책임자, 제3자 제공, 위탁 정보 안내'],'must5','tool','에듀집 개인정보'],
-    ['교육용 AI 우선','학생의 연령이 낮을수록 먼저 고려합니다',['범용 AI는 여러 분야에서 쓰는 도구, 교육용 AI는 수업과 평가 맥락에 맞춘 도구입니다','이 구분은 공식 분류가 아니라 학교에서 쓰기 위한 실무적 구분입니다'],'eduai','tool class','범용 AI 챗GPT'],
-    ['합목적성','학생의 성장에 도움이 될 때만 도입합니다',['기술 도입 자체를 목적으로 삼지 않습니다','5대 핵심 가치 중 하나입니다'],'purpose','tool class','가치 목적'],
-    ['주도성','최종 판단은 사람이 합니다',['AI·에듀테크는 교육을 지원하는 도구입니다','기술을 비판적으로 이해하고 주도적으로 씁니다'],'agency','class grade work','가치 판단'],
-    ['포용성','모든 학생의 참여 기회를 보장합니다',['특정 학생에게 유리하거나 불리하지 않게 합니다','학습 격차를 줄이는 방향으로 운영합니다'],'inclusion','tool class grade','가치 격차 UDL'],
-    ['안전성','학생의 몸과 마음, 정보를 보호합니다',['기술적 오류, 개인정보 침해, 정서적 의존, 유해 콘텐츠로부터 보호합니다'],'safety','tool class','가치 보호'],
-    ['투명성','AI 활용 여부와 데이터 범위를 알립니다',['AI가 어떻게 결과를 냈는지 누구나 이해할 수 있게 합니다'],'open','class grade','가치 공개'],
-    ['할루시네이션','AI는 그럴듯한 오답을 만들 수 있습니다',['공식 자료와 원문으로 교차 검증합니다','근거와 출처를 함께 요청합니다','중요한 내용은 교사가 최종 확인합니다'],'halluc','class work','환각 허위 정보 오류'],
-    ['과의존','답을 그대로 옮기면 탐구가 줄어듭니다',['초안이나 검증 단계처럼 쓰는 구간을 제한합니다','질문, 수정, 근거 기록을 받아 과정을 평가합니다','학생의 말로 다시 쓰게 합니다'],'depend','class grade','주체성 복사'],
-    ['유해 콘텐츠','수업 전에 차단 설정을 점검합니다',['교육용 AI를 우선 적용합니다','노출되면 즉시 중단, 보고, 기록, 후속지도 순으로 대응합니다'],'harm','tool class','부적절 필터링'],
-    ['저작권과 출처','AI 활용 범위와 출처를 표기합니다',['참고문헌이나 출처 링크를 요구하고 인용 규칙을 지도합니다','결과물을 그대로 복사하지 않게 합니다'],'copy','class grade','표절 인용'],
-    ['정서적 의존','AI는 사람이 아닌 도구임을 강조합니다',['정서적 고민은 교사, 보호자, 전문 기관에 연계합니다','과몰입 징후를 살피고 상담·지도 대책을 마련합니다'],'emotion','class','과몰입 상담'],
-    ['편향과 차별','AI의 관점이 한쪽으로 치우칠 수 있습니다',['반례, 대안, 한계를 묻는 질문으로 여러 각도에서 검토합니다','차별 표현을 발견하면 수정하고 토론합니다','다양성·공정성 체크리스트로 점검합니다'],'bias','class grade','고정관념 공정성'],
-    ['비판적 검증 활동','중학교 수업의 핵심입니다',['AI의 답변을 정답으로 받아들이지 않도록 검증 활동을 넣습니다','실시간 모니터링과 순회지도는 모든 학교급에서 필수입니다'],'verify','class','수업 탐구'],
-    ['과정 제출','중학교 과제는 결과만 받지 않습니다',['활용 과정(프롬프트)과 성찰 기록을 함께 받습니다','허용 범위와 출처 표기 방식을 구체적으로 안내합니다'],'process','grade','과제 숙제 프롬프트'],
-    ['평가의 공정성','AI를 어디까지 쓸 수 있는지 미리 알립니다',['AI 활용 능력이 아니라 실제 교과 역량을 평가합니다','AI의 피드백은 참고 자료이며 최종 판단은 교사의 책임입니다'],'fair','grade','평가 생활기록부 채점'],
-    ['행정 업무 보조','사실을 확인하고 직접 고쳐서 씁니다',['공신력 있는 자료와 대조합니다','개인을 알아볼 수 있는 정보는 익명화합니다'],'admin','work','공문 문서'],
-    ['바이브코딩','직접 만든 도구도 먼저 시험합니다',['도입하기 전에 결과물의 타당성과 편향성을 충분히 테스트합니다','개인 식별 정보가 입력되거나 유출되지 않게 관리합니다'],'vibe','tool work','도구 개발 코딩']
+    ['합목적성','학생의 성장에 도움이 될 때만 도입합니다',['기술 도입 자체를 목적으로 삼지 않습니다','5대 핵심 가치 중 하나입니다'],'purpose','tool class','가치 목적',0],
+    ['포용성','모든 학생의 참여 기회를 보장합니다',['특정 학생에게 유리하거나 불리하지 않게 합니다','학습 격차를 줄이는 방향으로 운영합니다'],'inclusion','tool class grade','가치 격차 UDL',0],
+    ['교육용 AI 우선','학생의 연령이 낮을수록 먼저 고려합니다',['범용 AI는 여러 분야에서 쓰는 도구, 교육용 AI는 수업과 평가 맥락에 맞춘 도구입니다','이 구분은 공식 분류가 아니라 학교에서 쓰기 위한 실무적 구분입니다'],'eduai','tool class','범용 AI 챗GPT',0],
+    ['바이브코딩','직접 만든 도구도 먼저 시험합니다',['도입하기 전에 결과물의 타당성과 편향성을 충분히 테스트합니다','개인 식별 정보가 입력되거나 유출되지 않게 관리합니다'],'vibe','tool work','도구 개발 코딩',0],
+    ['심의 대상','둘 중 하나라도 해당하면 심의를 받습니다',['학생의 개인정보를 처리하는 경우','교과 성취기준과 관련된 학습콘텐츠를 담고, 교육과정 운영 지원을 목적으로 보급된 경우'],'review','tool','학운위 학교운영위원회 학습지원 소프트웨어',1],
+    ['필수 기준 5가지','개인정보 보호법에 근거한 의무 사항입니다',['최소처리원칙 준수','안전조치 의무','열람·정정·삭제·처리정지 절차','만 14세 미만 아동의 개인정보 보호','보호책임자, 제3자 제공, 위탁 정보 안내'],'must5','tool','에듀집 개인정보',1],
+    ['사전 동의','개인정보를 처리하는 모든 도구에 필요합니다',['실제 활용 전에 보호자 또는 학생 본인의 동의를 받습니다','심의 대상인지와 관계없이 필요합니다'],'consent','tool','가정통신문 학부모 개인정보',2],
+    ['안전성','학생의 몸과 마음, 정보를 보호합니다',['기술적 오류, 개인정보 침해, 정서적 의존, 유해 콘텐츠로부터 보호합니다'],'safety','tool class','가치 보호',3],
+    ['유해 콘텐츠','수업 전에 차단 설정을 점검합니다',['교육용 AI를 우선 적용합니다','노출되면 즉시 중단, 보고, 기록, 후속지도 순으로 대응합니다'],'harm','tool class','부적절 필터링',3],
+    ['개인정보 입력 금지','학생을 알아볼 수 있는 정보는 넣지 않습니다',['이름, 학번, 성적, 행동 특성, 사진은 입력하지 않습니다','입력한 내용은 저장되거나 학습에 쓰일 수 있습니다'],'pii','class grade work','유출 보호',3],
+    ['투명성','AI 활용 여부와 데이터 범위를 알립니다',['AI가 어떻게 결과를 냈는지 누구나 이해할 수 있게 합니다'],'open','class grade','가치 공개',3],
+    ['비판적 검증 활동','중학교 수업의 핵심입니다',['AI의 답변을 정답으로 받아들이지 않도록 검증 활동을 넣습니다','실시간 모니터링과 순회지도는 모든 학교급에서 필수입니다'],'verify','class','수업 탐구',4],
+    ['할루시네이션','AI는 그럴듯한 오답을 만들 수 있습니다',['공식 자료와 원문으로 교차 검증합니다','근거와 출처를 함께 요청합니다','중요한 내용은 교사가 최종 확인합니다'],'halluc','class work','환각 허위 정보 오류',4],
+    ['편향과 차별','AI의 관점이 한쪽으로 치우칠 수 있습니다',['반례, 대안, 한계를 묻는 질문으로 여러 각도에서 검토합니다','차별 표현을 발견하면 수정하고 토론합니다','다양성·공정성 체크리스트로 점검합니다'],'bias','class grade','고정관념 공정성',4],
+    ['과의존','답을 그대로 옮기면 탐구가 줄어듭니다',['초안이나 검증 단계처럼 쓰는 구간을 제한합니다','질문, 수정, 근거 기록을 받아 과정을 평가합니다','학생의 말로 다시 쓰게 합니다'],'depend','class grade','주체성 복사',4],
+    ['정서적 의존','AI는 사람이 아닌 도구임을 강조합니다',['정서적 고민은 교사, 보호자, 전문 기관에 연계합니다','과몰입 징후를 살피고 상담·지도 대책을 마련합니다'],'emotion','class','과몰입 상담',4],
+    ['과정 제출','중학교 과제는 결과만 받지 않습니다',['활용 과정(프롬프트)과 성찰 기록을 함께 받습니다','허용 범위와 출처 표기 방식을 구체적으로 안내합니다'],'process','grade','과제 숙제 프롬프트',5],
+    ['저작권과 출처','AI 활용 범위와 출처를 표기합니다',['참고문헌이나 출처 링크를 요구하고 인용 규칙을 지도합니다','결과물을 그대로 복사하지 않게 합니다'],'copy','class grade','표절 인용',5],
+    ['평가의 공정성','AI를 어디까지 쓸 수 있는지 미리 알립니다',['AI 활용 능력이 아니라 실제 교과 역량을 평가합니다','AI의 피드백은 참고 자료이며 최종 판단은 교사의 책임입니다'],'fair','grade','평가 생활기록부 채점',5],
+    ['주도성','최종 판단은 사람이 합니다',['AI·에듀테크는 교육을 지원하는 도구입니다','기술을 비판적으로 이해하고 주도적으로 씁니다'],'agency','class grade work','가치 판단',5],
+    ['행정 업무 보조','사실을 확인하고 직접 고쳐서 씁니다',['공신력 있는 자료와 대조합니다','개인을 알아볼 수 있는 정보는 익명화합니다'],'admin','work','공문 문서',5]
   ];
   var $ = function(id){ return document.getElementById(id); };
   var ARROW = '<svg class="arrow" aria-hidden="true"><use href="#go"/></svg>';
@@ -502,13 +546,43 @@
   $('viewer').addEventListener('click', function(e){ if(e.target === this) this.close(); });
 
   // 키워드 목록과 상황 선택
+  function icon(k){ return '<svg class="ico" aria-hidden="true"><use href="#i-' + k + '"/></svg>'; }
+  // 펼친 키워드 안의 흐름도
+  function track(now, nth, total){
+    return '<div class="track"><p>전체 6단계 중 <b>' + (now + 1) + '단계, ' + STAGES[now][1] + '</b>' +
+      (total > 1 ? '<span>이 단계 키워드 ' + total + '개 중 ' + nth + '번째</span>' : '') + '</p>' +
+      '<ol aria-hidden="true" style="--at:' + now / 5 + '">' + STAGES.map(function(s, i){
+        return '<li class="' + (i < now ? 'past' : i === now ? 'now' : '') + '"><i>' + (i + 1) + '</i>' + s[0] + '</li>';
+      }).join('') + '</ol></div>';
+  }
+  var groups = STAGES.map(function(s, i){
+    var g = document.createElement('div'); g.className = 'stage';
+    g.innerHTML = '<h3 tabindex="-1"><i>' + (i + 1) + '</i>' + s[1] + '</h3><div class="words"></div>';
+    $('list').appendChild(g);
+    var b = document.createElement('button'); b.type = 'button';
+    b.innerHTML = '<span>' + icon(s[2]) + '</span><b>' + s[0] + '</b><small></small>';
+    b.addEventListener('click', function(){
+      if(g.hidden) showAll();
+      g.scrollIntoView(); g.firstChild.focus({preventScroll:true});
+    });
+    var li = document.createElement('li'); li.appendChild(b); $('map').appendChild(li);
+    return {box:g, list:g.lastChild, button:b, size:WORDS.filter(function(w){ return w[6] === i; }).length};
+  });
+  function mark(stage){
+    groups.forEach(function(g, i){
+      g.button.classList.toggle('now', i === stage);
+      if(i === stage) g.button.setAttribute('aria-current', 'step'); else g.button.removeAttribute('aria-current');
+    });
+  }
   var items = WORDS.map(function(w){
-    var d = document.createElement('details');
+    var d = document.createElement('details'), g = groups[w[6]];
     d.className = 'card';
     d.innerHTML = '<summary><div><b>' + w[0] + '</b><small>' + w[1] + '</small></div>' + ARROW + '</summary>' +
-      '<div class="more"><ul>' + w[2].map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul></div>';
+      '<div class="more">' + track(w[6], g.list.children.length + 1, g.size) +
+      '<ul>' + w[2].map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul></div>';
     d.lastChild.appendChild(pageLink(w[3]));
-    $('list').appendChild(d);
+    d.addEventListener('toggle', function(){ if(d.open) mark(w[6]); });
+    g.list.appendChild(d);
     return d;
   });
   $('filters').innerHTML = SITUATIONS.map(function(s, i){
@@ -519,6 +593,10 @@
     items.forEach(function(d, i){
       var on = value === 'all' || WORDS[i][4].split(' ').indexOf(value) > -1;
       d.hidden = !on; if(on) n++;
+    });
+    groups.forEach(function(g){
+      var c = g.list.querySelectorAll('details:not([hidden])').length;
+      g.box.hidden = !c; g.button.lastChild.textContent = c + '개'; g.button.classList.toggle('none', !c);
     });
     $('count').textContent = value === 'all' ? '키워드 ' + n + '개' : '전체 ' + items.length + '개 중 ' + n + '개';
     $('all').hidden = value === 'all';
@@ -533,8 +611,10 @@
     var q = $('q').value.trim().toLowerCase().replace(/\s+/g, '');
     $('results').hidden = !q; $('hits').textContent = '';
     if(!q) return;
-    var n = 0;
-    WORDS.forEach(function(w, i){
+    var n = 0, named = function(w){ return w[0].toLowerCase().replace(/\s+/g, '').indexOf(q) > -1; };
+    // 이름에 검색어가 있는 키워드를 먼저
+    WORDS.filter(named).concat(WORDS.filter(function(w){ return !named(w); })).forEach(function(w){
+      var i = WORDS.indexOf(w);
       if([w[0], w[1], w[2].join(' '), w[5]].join(' ').toLowerCase().replace(/\s+/g, '').indexOf(q) < 0) return;
       n++;
       var li = document.createElement('li'), b = document.createElement('button');
